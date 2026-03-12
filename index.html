@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Login</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0f1b2d;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.container{
+    position:relative;
+    width:420px;
+    height:420px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.circle{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.bar{
+    position:absolute;
+    width:6px;
+    height:26px;
+    background:linear-gradient(to top,#1a5a7a,#27e0e7);
+    border-radius:3px;
+    transform-origin:center 200px;
+    animation:pulse 2s linear infinite;
+}
+
+@keyframes pulse{
+    0%{opacity:.2}
+    50%{opacity:1}
+    100%{opacity:.2}
+}
+
+.login-box{
+    width:260px;
+    text-align:center;
+}
+
+h2{
+    color:#27e0e7;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:25px;
+    border:none;
+    outline:none;
+    background:#13243d;
+    color:white;
+}
+
+input::placeholder{
+    color:#aaa;
+}
+
+.forgot{
+    font-size:13px;
+    color:#bbb;
+    margin:5px 0 15px 0;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    background:#27e0e7;
+    color:#002;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.signup{
+    margin-top:10px;
+    color:#27e0e7;
+    cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="circle" id="circle"></div>
+
+<div class="login-box">
+<h2>Login</h2>
+
+<input type="text" placeholder="Username">
+
+<input type="password" placeholder="Password">
+
+<div class="forgot">Forgot your password ?</div>
+
+<button>Login</button>
+
+<div class="signup">Signup</div>
+
+</div>
+
+</div>
+
+<script>
+
+const circle = document.getElementById("circle");
+const bars = 60;
+
+for(let i=0;i<bars;i++){
+
+let bar = document.createElement("div");
+bar.classList.add("bar");
+
+bar.style.transform = `rotate(${i*6}deg) translateY(-200px)`;
+bar.style.animationDelay = `${i*0.03}s`;
+
+circle.appendChild(bar);
+
+}
+
+</script>
+
+</body>
+</html>
